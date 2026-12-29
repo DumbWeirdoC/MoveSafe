@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="name description">
+ <title id="name">MoveSafe</title>
+ <desc id="description">Preview a path update from D:\Studio\intro.wav to E:\Archive\intro.wav before moving a folder.</desc>
+ <defs>
+  <linearGradient id="base" x2="1" y2=".3"><stop stop-color="#0e202e"/><stop offset="1" stop-color="#104347"/></linearGradient>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#6aeac8" opacity=".19"/></pattern>
+ </defs>
+ <rect width="1280" height="340" rx="26" fill="url(#base)"/>
+ <rect x="550" width="707" height="340" fill="url(#grid)"/>
+ <g font-family="Inter,Segoe UI,Arial,sans-serif">
+  <g transform="translate(59,95) scale(2.5)"><path d="M8 16q0-4 4-4h9l5 5h10q4 0 4 4v11q0 4-4 4H12q-4 0-4-4Z" fill="#68e5bd"/><path d="M16 26h15m-5-5 5 5-5 5" fill="none" stroke="#142f36" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="179" y="185" fill="#f3fffb" font-size="82" font-weight="700" letter-spacing="-4">MoveSafe</text>
+  <text x="79" y="240" fill="#b9d8da" font-size="27">Check paths before you move a folder.</text>
+  <g fill="#71e7c2" font-size="15" font-weight="700" letter-spacing="3"><text x="80" y="83">FOLDER INSPECTOR</text></g>
+  <path d="M695 107h-43q-15 0-15 15v93q0 15 15 15h40m-11-11 12 11-12 11" fill="none" stroke="#77e6c6" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="695" y="58" width="493" height="97" rx="15" fill="#12323d" stroke="#4c777a" stroke-width="1.5"/>
+  <rect x="695" y="183" width="493" height="97" rx="15" fill="#144645" stroke="#55cbb0" stroke-width="1.5"/>
+  <g font-weight="600" font-size="14" letter-spacing="2"><text x="724" y="91" fill="#b6cbda">CURRENT PATH</text><text x="724" y="217" fill="#84efd6">PROPOSED PATH</text></g>
+  <g font-family="Consolas,Liberation Mono,monospace" font-size="28" fill="#fff"><text x="724" y="130"><tspan fill="#ffb59c">D:\Studio</tspan>\intro.wav</text><text x="724" y="256"><tspan fill="#84efd6">E:\Archive</tspan>\intro.wav</text></g>
+ </g>
+</svg>
