@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoveSafe · Folder inspector</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><nav>
+  <img src="/mark.svg" alt="" width="38" height="38"><strong>MoveSafe</strong>
+  <span class="local"><i></i> Local session</span>
+  <button id="history" class="quiet"><span data-icon="history"></span>Backups</button>
+  <button id="quit" class="quiet" title="Stop MoveSafe" aria-label="Stop MoveSafe"><span data-icon="power"></span></button>
+</nav></header>
+<main>
+  <div class="top"><div><h1>Folder inspector</h1><p>Find paths that could break when a folder changes location.</p></div>
+  <button id="save" hidden><span data-icon="save"></span>Export JSON</button></div>
+  <div id="notice" role="status" hidden></div>
+  <div class="layout">
+    <aside>
+    <form class="card" id="plan" autocomplete="off">
+      <h2>Move plan</h2>
+      <div class="switch"><button type="button" aria-pressed="true" id="before">Before move</button><button type="button" aria-pressed="false" id="after">After move</button></div>
+      <label for="from">Original folder</label>
+      <div class="field"><input id="from" spellcheck="false" required placeholder="D:\Studio\Aurora"><button type="button" data-browse="from" title="Choose original folder" aria-label="Choose original folder"></button></div>
+      <label for="to">Destination folder</label>
+      <div class="field"><input id="to" spellcheck="false" required placeholder="E:\Archive\Aurora"><button type="button" data-browse="to" title="Choose destination folder" aria-label="Choose destination folder"></button></div>
+      <small>Include the folder name in both paths.</small>
+      <label for="extra">Also scan <span>Optional</span></label>
+      <div class="field"><input id="extra" spellcheck="false" placeholder="Desktop or launchers"><button type="button" data-browse="extra" title="Choose additional folder" aria-label="Choose additional folder"></button></div>
+      <small>Look for shortcuts and scripts elsewhere.</small>
+      <button class="primary" id="scan"><span data-icon="scan"></span><span id="action">Preview move</span></button>
+      <div class="hint"><span data-icon="shield"></span><span id="modeHint">Read-only scan. Nothing will move.</span></div>
+    </form>
+    <details class="help"><summary>What does this cover?</summary>
+    <p>MoveSafe looks for literal paths in UTF-8 scripts, config files and documents up to 2 MiB. It also checks local Windows shortcut targets. Computed paths, registry entries and files outside the selected folders can be missed.</p>
+    <p>Move your folder yourself. Switch to After move and scan again to review individual edits. Keep the same original path.</p></details>
+    </aside>
+    <section>
+      <div id="welcome" class="card welcome">
+        <div class="route"><span data-icon="folder"></span><b></b><span data-icon="arrow"></span><b></b><span data-icon="folder"></span></div>
+        <h2>See the impact before you move</h2>
+        <p>Enter the original and planned locations. Your report will show which files point to the old path and which dependencies live elsewhere.</p>
+      </div>
+      <div id="report" hidden>
+        <div id="stats" class="card"></div>
+        <details id="notes" hidden><summary></summary><div></div></details>
+        <div class="card results">
+          <div class="bar"><h2>References <span id="total"></span></h2>
+          <div class="search"><span data-icon="search"></span><input type="search" id="filter" aria-label="Filter by file or path" placeholder="Filter by file or path"></div></div>
+          <div id="tabs"></div>
+          <div id="items"></div>
+          <button id="more" hidden>Show more</button>
+        </div>
+        <div id="commit" hidden><span id="count"></span><button class="primary" id="fix">Review repairs</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="modal"><div class="bar"><h2 id="modalTitle"></h2><button class="quiet" id="close" aria-label="Close"><span data-icon="close"></span></button></div><div id="body"></div><div id="buttons"></div></dialog>
+</body></html>
