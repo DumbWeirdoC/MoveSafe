@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/DumbWeirdoC/MoveSafe/actions/workflows/test.yml"><img alt="Windows and Linux tests" src="https://github.com/DumbWeirdoC/MoveSafe/actions/workflows/test.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-117b79?style=flat"></a>
   <img alt="Go 1.25 or newer" src="https://img.shields.io/badge/Go-1.25%2B-117b79?style=flat">
   <img alt="No third-party Go dependencies" src="https://img.shields.io/badge/Go_dependencies-0-14343e?style=flat">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-locally-13765c?style=flat">
@@ -138,3 +139,7 @@ On Windows, `build.cmd` runs tests and builds the executable. On Linux and macOS
 | [Tests](movesafe_test.go) · [Windows integration](shortcut_windows_test.go) | Repeatable checks with temporary files |
 
 Found a path MoveSafe missed? [Open an issue](https://github.com/DumbWeirdoC/MoveSafe/issues/new) with a small sanitized example, your operating system and the expected result. Please remove private paths and credentials first.
+
+## License
+
+MoveSafe is available under the [MIT License](LICENSE).
